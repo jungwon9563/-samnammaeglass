@@ -21,11 +21,12 @@ samnammae-glass-site/
 │   ├── service-sash.jpg                    시공분야 02 샷시 교체·수리 — 아파트 거실 베란다 이중창 (실제 시공 사진)
 │   ├── service-door.jpg                    시공분야 03 도어 — 영림 터닝도어(유리 단열 중문) (실제 시공 사진)
 │   ├── service-finish.jpg                  시공분야 04 방충망·거울·실리콘 코킹 — 샷시 상단 실리콘·우레탄 마감 (실제 시공 사진)
-│   ├── shorts/                             시공 영상 4편 (세로형 9:16 MP4, 1080×1920) + 포스터 JPG 4장
-│   │   ├── namdong.mp4 · namdong-poster.jpg   인천 남동구 — 고층 아파트 파손 유리 · 로프 작업
-│   │   ├── bucheon.mp4 · bucheon-poster.jpg   부천 — 베란다 샷시 교체 · 창호 시공
-│   │   ├── siheung.mp4 · siheung-poster.jpg   시흥 — 샷시 교체 · 고층 유리 로프 작업
-│   │   └── gangseo.mp4 · gangseo-poster.jpg   서울 강서구 — 파손 유리 · 샷시 · 터닝도어
+│   ├── shorts/                             시공 영상 5편 (세로형 9:16 MP4, 1080×1920) + 포스터 JPG 5장 (v2 리뉴얼)
+│   │   ├── namdong.mp4 · namdong-poster.jpg   인천 남동구 — 깨진 고층 유리 · 로프 당일 교체 (긴급 사례형)
+│   │   ├── bucheon.mp4 · bucheon-poster.jpg   부천 — 겨울 외풍·결로 잡는 KCC 베란다 샷시
+│   │   ├── siheung.mp4 · siheung-poster.jpg   시흥 — 영림 터닝도어 · 미스트 유리 시공
+│   │   ├── gangseo.mp4 · gangseo-poster.jpg   서울 강서구 — 견적 전 사진 3장 찍는 법 (꿀팁)
+│   │   └── comic.mp4 · comic-poster.jpg       만화 컷 트렌드 — 유리 깨진 날, 사진 1장으로 해결! (일러스트 4컷+작업순서)
 │   └── work/                               실제 시공 현장 사진 16장 (갤러리 · 블로그 글에 사용, 901px 폭 JPEG q83)
 │       ├── sash-living-3panel-sunny.jpg   햇살 드는 거실 3짝 발코니 샷시 (대표)
 │       ├── sash-living-double-window.jpg  아파트 거실 베란다 이중창 샷시
@@ -65,7 +66,7 @@ const KAKAO_OPENCHAT_URL = "https://open.kakao.com/o/sNgCnI2i";   // 카카오�
 - **블로그 위젯**: 히어로 아래 겹침 카드. `blog/posts.json`의 첫 번째 글(최신 글)이 표시되고 클릭 시 해당 글로 이동합니다.
 - **카카오 오픈채팅 위젯**: 같은 카드 옆의 노란색 카드 + 데스크톱 우측 하단 플로팅 버튼 + 모바일 하단 바(`전화 상담 · 문자 문의 · 카카오 오픈채팅`).
 - **실제 시공 현장 갤러리** (`#gallery`): 16장. 분류(`전체 · 샷시 교체 · 고층·로프 유리 교체 · 터닝도어·마감`) 필터 + 클릭 시 라이트박스(좌우 버튼, 키보드 ←/→/Esc, 모바일 스와이프, 닫기).
-- **시공 영상 위젯** (`#shorts`): 세로형 숏폼 영상 4편(인천 남동구 · 부천 · 시흥 · 서울 강서구). 자동재생 없이 `controls` 재생 버튼으로 소리와 함께 재생되며, 한 편을 재생하면 다른 영상은 자동으로 정지합니다. 데스크톱 4열, 태블릿 2열, 모바일은 가로 스크롤 스냅. 영상 교체 시 `assets/shorts/` 의 파일명·포스터와 `index.html` 의 `#shorts` 카드만 바꾸면 됩니다. (YouTube 임베드로 교체할 경우 각 `.shorts-frame` 안의 `<video>` 를 `<iframe>` 으로 바꾸면 됩니다.)
+- **시공 영상 위젯** (`#shorts`): 세로형 숏폼 영상 5편(인천 남동구 · 부천 · 시흥 · 서울 강서구 · 만화 컷). 자동재생 없이 `controls` 재생 버튼으로 소리와 함께 재생되며, 한 편을 재생하면 다른 영상은 자동으로 정지합니다. 데스크톱은 3+2 가운데 정렬(1줄 3장, 2줄 2장), 태블릿 2열(마지막 1편 가운데), 모바일은 가로 스크롤 스냅. 영상 교체 시 `assets/shorts/` 의 파일명·포스터와 `index.html` 의 `#shorts` 카드만 바꾸면 됩니다. (YouTube 임베드로 교체할 경우 각 `.shorts-frame` 안의 `<video>` 를 `<iframe>` 으로 바꾸면 됩니다.)
 
 ## 도메인 (반영 완료)
 

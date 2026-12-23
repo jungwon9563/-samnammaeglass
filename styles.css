@@ -3355,13 +3355,14 @@ div[id] {
 
 .shorts-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
   max-width: 1040px;
   margin: 36px auto 0;
 }
 
 .shorts-card {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   border: 1px solid rgba(219, 229, 239, 0.9);
@@ -3370,6 +3371,15 @@ div[id] {
   background: #fff;
   box-shadow: 0 22px 44px -34px rgba(8, 26, 46, 0.5);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* 5편: 1줄 3장 + 2줄 2장 가운데 정렬 쇼케이스 */
+.shorts-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.shorts-card:nth-child(5) {
+  grid-column: 4 / span 2;
 }
 
 .shorts-card:hover {
@@ -3416,6 +3426,53 @@ div[id] {
   line-height: 1.4;
 }
 
+/* 카드별 주제 포인트 색 (긴급·단열·도어·꿀팁·만화) — 과하지 않게 뱃지만 미세 차별화 */
+.shorts-region--urgent {
+  background: #fde9e7;
+  color: #b3261e;
+}
+
+.shorts-region--insulate {
+  background: #e1f1fb;
+  color: #145f92;
+}
+
+.shorts-region--door {
+  background: #dcf7f2;
+  color: #0c8c79;
+}
+
+.shorts-region--tip {
+  background: #fff0d6;
+  color: #9a5200;
+}
+
+.shorts-region--comic {
+  background: #fff4bf;
+  color: #3a2c05;
+  box-shadow: inset 0 0 0 1.5px #1e1e22;
+}
+
+.shorts-card--urgent .shorts-meta {
+  border-top-color: #f6d3cf;
+}
+
+.shorts-card--insulate .shorts-meta {
+  border-top-color: #cde6f6;
+}
+
+.shorts-card--door .shorts-meta {
+  border-top-color: #bfeae3;
+}
+
+.shorts-card--tip .shorts-meta {
+  border-top-color: #f8e0b4;
+}
+
+.shorts-card--comic .shorts-meta {
+  border-top-color: #f3e08f;
+}
+
 .shorts-caption {
   font-size: 14.5px;
   font-weight: 800;
@@ -3439,6 +3496,17 @@ div[id] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
     max-width: 560px;
+  }
+
+  .shorts-card,
+  .shorts-card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .shorts-card:nth-child(5) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 8px);
   }
 }
 
@@ -3464,8 +3532,15 @@ div[id] {
 
   .shorts-card {
     flex: 0 0 min(74vw, 280px);
+    width: auto;
+    grid-column: auto;
     scroll-snap-align: center;
     border-radius: 18px;
+  }
+
+  .shorts-card:nth-child(5) {
+    width: auto;
+    justify-self: auto;
   }
 
   .shorts-card:hover {
