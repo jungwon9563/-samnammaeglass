@@ -241,6 +241,16 @@ const FALLBACK_POSTS = [
     }
   }
 
+  /* ---------- 시공 영상 : 한 편을 재생하면 다른 영상은 정지 ---------- */
+  const shortsVideos = Array.from(document.querySelectorAll(".shorts-video"));
+  shortsVideos.forEach((video) => {
+    video.addEventListener("play", () => {
+      shortsVideos.forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+  });
+
   /* ---------- 블로그 데이터 : blog/posts.json ---------- */
   function postLink(post) {
     return ROOT + post.path;

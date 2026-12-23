@@ -3346,3 +3346,143 @@ div[id] {
     background: rgba(255, 255, 255, 0.18);
   }
 }
+
+/* ---------- Shorts (시공 영상 위젯) ---------- */
+.shorts {
+  background: #fff;
+  overflow: hidden;
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1040px;
+  margin: 36px auto 0;
+}
+
+.shorts-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(219, 229, 239, 0.9);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 22px 44px -34px rgba(8, 26, 46, 0.5);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.shorts-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 54px -32px rgba(8, 26, 46, 0.55);
+}
+
+.shorts-frame {
+  position: relative;
+  background: var(--navy-950);
+}
+
+.shorts-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: var(--navy-950);
+}
+
+.shorts-video:focus-visible {
+  outline: 3px solid var(--steel-400);
+  outline-offset: -3px;
+}
+
+.shorts-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.shorts-region {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mint-100);
+  color: var(--mint-700);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.shorts-caption {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  color: var(--navy-900);
+  word-break: keep-all;
+}
+
+.shorts-note {
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+@media (max-width: 1024px) {
+  .shorts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shorts-grid {
+    display: flex;
+    gap: 14px;
+    max-width: none;
+    margin: 26px -16px 0;
+    padding: 6px 16px 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .shorts-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shorts-card {
+    flex: 0 0 min(74vw, 280px);
+    scroll-snap-align: center;
+    border-radius: 18px;
+  }
+
+  .shorts-card:hover {
+    transform: none;
+  }
+
+  .shorts-meta {
+    padding: 12px 14px 14px;
+  }
+
+  .shorts-caption {
+    font-size: 13.5px;
+  }
+
+  .shorts-note {
+    margin-top: 8px;
+    padding: 0 8px;
+    font-size: 12.5px;
+  }
+}
