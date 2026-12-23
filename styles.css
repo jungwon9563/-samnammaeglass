@@ -1127,6 +1127,146 @@ div[id] {
   cursor: pointer;
 }
 
+/* ---------- 대표님 소개 · 맥가이버급 깔끔 시공 ---------- */
+.about {
+  background: var(--bg);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(28px, 4.6vw, 64px);
+}
+
+.about-photo {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 26px;
+  background: var(--steel-100);
+  box-shadow: 0 34px 64px -34px rgba(8, 26, 46, 0.5), 0 6px 16px rgba(8, 26, 46, 0.08);
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.about-photo-tag {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+}
+
+.about-photo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy-900);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  box-shadow: 0 12px 24px -14px rgba(8, 26, 46, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.about-photo-badge svg {
+  width: 15px;
+  height: 15px;
+  color: var(--mint-600);
+  flex: none;
+}
+
+.about-copy {
+  min-width: 0;
+}
+
+.about h2 {
+  margin: 14px 0 18px;
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.04em;
+  color: var(--navy-900);
+  text-wrap: balance;
+}
+
+.about-lead {
+  max-width: 580px;
+  font-size: clamp(15px, 1.35vw, 17px);
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  color: var(--ink-soft);
+}
+
+.about-points {
+  display: grid;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.about-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.about-point-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--steel-100);
+  color: var(--steel-700);
+}
+
+.about-point-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.about-points strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: var(--navy-900);
+}
+
+.about-point-desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
 /* ---------- Section base ---------- */
 .section {
   padding: clamp(66px, 8.6vw, 108px) 0;
@@ -2499,6 +2639,16 @@ div[id] {
     justify-self: start;
   }
 
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-photo {
+    max-width: 400px;
+    justify-self: center;
+  }
+
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -2665,6 +2815,25 @@ div[id] {
 
   .qf-row {
     gap: 8px;
+  }
+
+  .about-photo {
+    max-width: none;
+  }
+
+  .about-actions {
+    flex-direction: column;
+  }
+
+  .about-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .about-points li {
+    padding: 13px 13px;
+    gap: 11px;
   }
 
   .hero-actions {
