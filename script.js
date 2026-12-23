@@ -482,5 +482,192 @@ const FALLBACK_POSTS = [
     );
   }
 
+  /* ---------- 상단 「실시간 간편 견적 신청」 폼 ---------- */
+  const quoteForm = document.getElementById("quote-form");
+  const quoteFormView = document.getElementById("quote-form-view");
+  const quoteDone = document.getElementById("quote-done");
+
+  if (quoteForm && quoteFormView && quoteDone) {
+    const QUOTE_AJAX_URL = "https://formsubmit.co/ajax/Phy6285@naver.com";
+    const QUOTE_SMS_NUMBER = "010-6285-6692";
+    const QUOTE_SUBMIT_TEXT = "무료 견적 상담 신청하기";
+    const QUOTE_SUCCESS_MSG =
+      "이메일로 접수 요청을 보냈습니다. 더 빠른 확인을 원하시면 문자·카카오톡으로도 바로 보내실 수 있어요.";
+    const QUOTE_FAIL_MSG =
+      "자동 이메일 전송에 실패했어요. 아래 버튼으로 문자나 카카오톡으로 바로 보내 주세요.";
+
+    const qfName = document.getElementById("qf-name");
+    const qfPhone = document.getElementById("qf-phone");
+    const qfRegion = document.getElementById("qf-region");
+    const qfType = document.getElementById("qf-type");
+    const qfMessage = document.getElementById("qf-message");
+    const qfConsent = document.getElementById("qf-consent");
+    const qfError = document.getElementById("qf-error");
+    const qfSubmit = document.getElementById("qf-submit");
+    const qfSubmitLabel = document.getElementById("qf-submit-label");
+
+    const qdStatus = document.getElementById("qd-status");
+    const qdSummary = document.getElementById("qd-summary");
+    const qdCopy = document.getElementById("qd-copy");
+    const qdSms = document.getElementById("qd-sms");
+    const qdAgain = document.getElementById("qd-again");
+
+    function showQuoteError(message, field) {
+      if (qfError) {
+        qfError.textContent = message;
+        qfError.hidden = false;
+      }
+      if (field && typeof field.focus === "function") field.focus();
+    }
+
+    function clearQuoteError() {
+      if (qfError) qfError.hidden = true;
+      [qfName, qfPhone, qfMessage, qfConsent].forEach((el) => {
+        if (el) el.removeAttribute("aria-invalid");
+      });
+    }
+
+    /* 사용자가 값을 고치면 이전 안내 문구를 바로 지웁니다. */
+    [qfName, qfPhone, qfMessage, qfConsent, qfRegion, qfType].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("input", clearQuoteError);
+      el.addEventListener("change", clearQuoteError);
+    });
+
+    function buildQuoteSummary(v) {
+      return [
+        "[삼남매유리샷시] 실시간 간편 견적 신청",
+        `성함/업체명: ${v.name || "(미입력)"}`,
+        `연락처: ${v.phone}`,
+        `지역: ${v.region}`,
+        `문의 종류: ${v.type}`,
+        `문의 내용: ${v.message || "(미입력)"}`,
+      ].join("\n");
+    }
+
+    async function copyQuoteText(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) {
+        /* 보안 컨텍스트 클립보드가 막힌 경우 아래 예비 방식으로 시도 */
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return copied;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function sendQuoteRequest(values) {
+      const controller = "AbortController" in window ? new AbortController() : null;
+      const timer = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
+      try {
+        const res = await fetch(QUOTE_AJAX_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `[삼남매유리샷시] 새 견적 신청 - ${values.name || "성함 미입력"} (${values.region})`,
+            _captcha: "false",
+            _template: "table",
+            "성함/업체명": values.name || "(미입력)",
+            "연락처": values.phone,
+            "지역": values.region,
+            "문의 종류": values.type,
+            "문의 내용": values.message || "(미입력)",
+            "개인정보 수집 동의": "동의",
+          }),
+          signal: controller ? controller.signal : undefined,
+        });
+        if (!res.ok) return false;
+        const data = await res.json().catch(() => null);
+        if (data && (data.success === false || data.success === "false")) return false;
+        return true;
+      } catch (err) {
+        return false;
+      } finally {
+        if (timer) window.clearTimeout(timer);
+      }
+    }
+
+    quoteForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearQuoteError();
+
+      const values = {
+        name: (qfName.value || "").trim(),
+        phone: (qfPhone.value || "").trim(),
+        region: qfRegion.value,
+        type: qfType.value,
+        message: (qfMessage.value || "").trim(),
+      };
+      const phoneDigits = values.phone.replace(/\D/g, "");
+
+      if (!values.phone) {
+        qfPhone.setAttribute("aria-invalid", "true");
+        showQuoteError("연락처를 입력해 주세요. (예: 010-1234-5678)", qfPhone);
+        return;
+      }
+      if (phoneDigits.length < 9 || phoneDigits.length > 12) {
+        qfPhone.setAttribute("aria-invalid", "true");
+        showQuoteError("연락처를 다시 확인해 주세요. (예: 010-1234-5678)", qfPhone);
+        return;
+      }
+      if (!qfConsent.checked) {
+        qfConsent.setAttribute("aria-invalid", "true");
+        showQuoteError("견적 상담 연락을 위한 정보 수집에 동의해 주세요.", qfConsent);
+        return;
+      }
+
+      qfSubmit.disabled = true;
+      qfSubmitLabel.textContent = "신청 내용 보내는 중…";
+
+      const summary = buildQuoteSummary(values);
+      const sent = await sendQuoteRequest(values);
+
+      qdStatus.textContent = sent ? QUOTE_SUCCESS_MSG : QUOTE_FAIL_MSG;
+      qdSummary.textContent = summary;
+      quoteDone.classList.toggle("is-fail", !sent);
+      if (qdSms) qdSms.href = `sms:${QUOTE_SMS_NUMBER}?body=${encodeURIComponent(summary)}`;
+
+      quoteFormView.hidden = true;
+      quoteDone.hidden = false;
+      try {
+        quoteDone.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } catch (err) {
+        /* 구형 브라우저는 무시 */
+      }
+
+      const copied = await copyQuoteText(summary);
+      qdCopy.textContent = copied
+        ? "신청 내용을 클립보드에 복사했어요. 문자나 카카오톡에 붙여넣어 보내 주세요."
+        : "클립보드 복사가 자동으로 되지 않았어요. 아래 신청 내용을 길게 눌러 복사해 주세요.";
+    });
+
+    if (qdAgain) {
+      qdAgain.addEventListener("click", () => {
+        quoteDone.hidden = true;
+        quoteFormView.hidden = false;
+        qfSubmit.disabled = false;
+        qfSubmitLabel.textContent = QUOTE_SUBMIT_TEXT;
+        clearQuoteError();
+        if (qfName) qfName.focus();
+      });
+    }
+  }
+
   loadPosts();
 })();
