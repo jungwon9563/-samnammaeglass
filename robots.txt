@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samnammaeglass.com/sitemap.xml
